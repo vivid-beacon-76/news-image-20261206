@@ -404,7 +404,7 @@ def scene_hormuz(cv, x, y, w, h):
         cv.tri(fx0 - 3, sea_y - 4, fx0 + 3, sea_y - 4, fx0, sea_y - 4 - int(fh * 0.6), (245, 197, 66))
     # jet silhouette, top left, banking away
     jx, jy = x + int(w * 0.08), y + int(h * 0.18)
-    cv.poly([(jx, jy), (jx + 34, jy + 5), (jx + 44, jy + 12), (jx + 20, jy + 12), (jx + 12, jy + 20), (jx + 8, jy + 12), (jx, jy + 10)], DARK)
+    cv.poly([(jx, jy), (jx + 51, jy + 8), (jx + 66, jy + 18), (jx + 30, jy + 18), (jx + 18, jy + 30), (jx + 12, jy + 18), (jx, jy + 15)], DARK)
     # drone boat near the tanker
     dx0 = x + int(w * 0.55)
     cv.poly([(dx0, sea_y + 4), (dx0 + 26, sea_y + 4), (dx0 + 20, sea_y + 10), (dx0 + 4, sea_y + 10)], WHITE)
@@ -720,6 +720,14 @@ def build():
     assert len(STORIES) == 13, len(STORIES)
     assert len(BRIEFS) == 20, len(BRIEFS)
     assert len(NUMBERS) == 5
+    assert set(PINS) == set(range(1, 14)), "one map pin per story"
+    for s in STORIES:
+        assert s["status"] in STATUS_COLORS, s["status"]
+        assert s["scene"] in SCENES, s["scene"]
+        assert s["src"] and s["head"] and s["body"]
+    for txt, src, status in BRIEFS:
+        assert status in STATUS_COLORS, status
+        assert txt and src
     cv = Canvas(1024, 1024, PAPER)
     cv.frame(8, 8, 1008, 1008, RULE, 2)
 
